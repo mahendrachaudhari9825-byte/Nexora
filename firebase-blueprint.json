@@ -1,0 +1,140 @@
+{
+  "entities": {
+    "ProjectItem": {
+      "title": "Project",
+      "description": "A creative project with progress, attached smart stack apps, summary, and notes.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Display title (1-80 chars)." },
+        "initials": { "type": "string", "description": "1-3 letter badge initials." },
+        "accentKey": { "type": "string", "enum": ["VIOLET", "CORAL", "MINT", "AMBER", "SKY"] },
+        "progress": { "type": "integer", "description": "Completion percentage 0-100." },
+        "summary": { "type": "string", "description": "Short project summary (0-300 chars)." },
+        "stackApps": { "type": "array", "description": "Attached tools/apps (max 20)." },
+        "notes": { "type": "string", "description": "Working notes (0-4000 chars)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["title", "initials", "accentKey", "progress", "summary", "stackApps", "notes", "createdAt", "updatedAt"]
+    },
+    "DailyTask": {
+      "title": "Daily Top 3 Task",
+      "description": "Focus checklist item shown in Daily Top 3.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Task title (1-120 chars)." },
+        "completed": { "type": "boolean", "description": "Completion state." },
+        "sortOrder": { "type": "integer", "description": "Display slot index 0-100." },
+        "projectId": { "type": "string", "description": "Optional linked project ID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["title", "completed", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "WorkspaceDraft": {
+      "title": "Workspace Auto-Draft",
+      "description": "Saved working draft snapshot with restore metadata.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Draft label (1-80 chars)." },
+        "appsCount": { "type": "integer", "description": "Number of apps in draft (0-50)." },
+        "progress": { "type": "integer", "description": "Snapshot progress 0-100." },
+        "snapshotNote": { "type": "string", "description": "Short context note (0-500 chars)." },
+        "hoursLeft": { "type": "integer", "description": "Rolling expiry display hours (0-24)." },
+        "projectId": { "type": "string", "description": "Optional linked project ID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["title", "appsCount", "progress", "snapshotNote", "hoursLeft", "createdAt", "updatedAt"]
+    },
+    "AssetItem": {
+      "title": "Asset",
+      "description": "Saved smart stack, dev spec, code snippet, link, or visual reference.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Asset title (1-120 chars)." },
+        "category": { "type": "string", "enum": ["STACK", "SPEC", "CODE", "LINK", "IMAGE"] },
+        "content": { "type": "string", "description": "Body content or URL (0-12000 chars)." },
+        "projectId": { "type": "string", "description": "Optional linked project ID." },
+        "imageUri": { "type": "string", "description": "Optional Photo Picker URI string." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["title", "category", "content", "createdAt", "updatedAt"]
+    },
+    "DecisionEntry": {
+      "title": "Decision Log Entry",
+      "description": "Records what creative/technical decision was made and why.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Decision title (1-120 chars)." },
+        "decisionMade": { "type": "string", "description": "Chosen option (1-2000 chars)." },
+        "rationale": { "type": "string", "description": "Why this choice won (1-4000 chars)." },
+        "alternatives": { "type": "string", "description": "Alternatives considered (0-2000 chars)." },
+        "projectId": { "type": "string", "description": "Optional linked project ID." },
+        "aiSummary": { "type": "string", "description": "Optional Gemini trade-off summary." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["title", "decisionMade", "rationale", "alternatives", "createdAt", "updatedAt"]
+    },
+    "StuckSolveEntry": {
+      "title": "Stuck Solver Entry",
+      "description": "AI-generated 3-step unblock plan or Smart Stack output.",
+      "type": "object",
+      "properties": {
+        "blocker": { "type": "string", "description": "User prompt or blocker (1-500 chars)." },
+        "steps": { "type": "array", "description": "Ordered actionable steps (1-5 strings)." },
+        "source": { "type": "string", "enum": ["STUCK_SOLVER", "COMMAND_STACK"] },
+        "projectId": { "type": "string", "description": "Optional linked project ID." },
+        "stackTitle": { "type": "string", "description": "Optional generated stack title." },
+        "tools": { "type": "array", "description": "Optional recommended tool names (max 15)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["blocker", "steps", "source", "createdAt"]
+    },
+    "TimelineEvent": {
+      "title": "Timeline Event",
+      "description": "Chronological activity record for workspace actions.",
+      "type": "object",
+      "properties": {
+        "eventType": { "type": "string", "enum": ["TASK_DONE", "PROJECT", "DRAFT", "HANDOFF", "DECISION", "SOLVE"] },
+        "title": { "type": "string", "description": "Short headline (1-120 chars)." },
+        "detail": { "type": "string", "description": "Event detail (0-400 chars)." },
+        "accentKey": { "type": "string", "enum": ["VIOLET", "CORAL", "MINT", "AMBER", "SKY"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["eventType", "title", "detail", "accentKey", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectItem" },
+      "description": "User-scoped creative projects."
+    },
+    "/users/{userId}/daily_tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/DailyTask" },
+      "description": "User-scoped Daily Top 3 tasks."
+    },
+    "/users/{userId}/drafts/{draftId}": {
+      "schema": { "$ref": "#/entities/WorkspaceDraft" },
+      "description": "User-scoped auto-saved workspace drafts."
+    },
+    "/users/{userId}/assets/{assetId}": {
+      "schema": { "$ref": "#/entities/AssetItem" },
+      "description": "User-scoped stacks, specs, snippets, links, and image refs."
+    },
+    "/users/{userId}/decisions/{decisionId}": {
+      "schema": { "$ref": "#/entities/DecisionEntry" },
+      "description": "User-scoped Decision Log entries."
+    },
+    "/users/{userId}/stuck_solves/{solveId}": {
+      "schema": { "$ref": "#/entities/StuckSolveEntry" },
+      "description": "User-scoped Gemini Stuck Solver and Smart Stack history."
+    },
+    "/users/{userId}/timeline/{eventId}": {
+      "schema": { "$ref": "#/entities/TimelineEvent" },
+      "description": "User-scoped chronological activity feed."
+    }
+  }
+}

@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>NEXORA Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EFEAFF;--ink:#14121A;--card:#fff;--mute:#5A5570;--sh:#14121A;--on:#14121A;--v:#8B7CFF;--c:#FF7A6B;--m:#4FD9B0;--a:#FFC24D;--s:#7CC0FF;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D0B14;--ink:#F4F3F8;--card:#1A1726;--mute:#A6A4B5;--sh:#8B7CFF}}
+:root[data-theme="dark"]{--bg:#0D0B14;--ink:#F4F3F8;--card:#1A1726;--mute:#A6A4B5;--sh:#8B7CFF}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px Inter,sans-serif;overflow-x:hidden}
+h1,h2,.d,.btn{font-family:"Space Grotesk",sans-serif;margin:0;letter-spacing:-.02em}
+button{font:inherit;color:inherit;cursor:pointer}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bl{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;animation:fl 12s ease-in-out infinite alternate;z-index:0;pointer-events:none}
+@keyframes fl{to{transform:translate(40px,-60px) scale(1.25)}}
+.app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:16px 16px 150px;display:flex;flex-direction:column;gap:18px}
+.in{animation:pop .7s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*80ms)}
+@keyframes pop{from{opacity:0;transform:translateY(48px) scale(.88) rotate(-3deg)}}
+.k{background:var(--card);border:3px solid var(--ink);border-radius:24px;box-shadow:5px 5px 0 var(--sh)}
+.btn{height:44px;padding:0 18px;border:3px solid var(--ink);border-radius:14px;background:var(--a);color:var(--on);font-size:15px;font-weight:700;box-shadow:3px 3px 0 var(--sh);transition:transform .15s,box-shadow .15s}
+.btn:active,.bar:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--sh)}
+header{display:flex;align-items:center;gap:10px}
+.logo{width:48px;height:48px;border-radius:15px;background:var(--v);color:var(--on);display:grid;place-items:center;font:700 26px "Space Grotesk";border:3px solid var(--ink);box-shadow:3px 3px 0 var(--sh);animation:spin 1.2s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes spin{from{transform:rotate(-270deg) scale(0)}}
+.chip{margin-left:auto;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:3px solid var(--ink);border-radius:99px;background:var(--a);color:var(--on);font-size:12px;font-weight:700}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--on);animation:pl 1s infinite}
+@keyframes pl{50%{transform:scale(1.8);opacity:.3}}
+.ib{width:44px;height:44px;display:grid;place-items:center;border:3px solid var(--ink);border-radius:50%;background:var(--card)}
+h1{font-size:40px;line-height:1.2;font-weight:700}
+.wd{display:inline-block;background:var(--v);color:var(--on);padding:0 .22em;border:3px solid var(--ink);border-radius:14px;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--sh)}
+.wd.sw{animation:sw .5s cubic-bezier(.2,1.7,.4,1)}@keyframes sw{from{transform:translateY(-.7em) rotate(8deg) scale(.6);opacity:0}}
+.bar{height:56px;display:flex;align-items:center;gap:10px;padding:0 18px;text-align:left;font-size:15px;color:var(--mute);border-radius:28px}
+.caret{width:2px;height:20px;background:var(--ink);animation:bk 1s steps(2) infinite;margin-left:-8px}@keyframes bk{50%{opacity:0}}
+.tape{margin:0 -16px;background:var(--ink);color:var(--bg);transform:rotate(-2deg);overflow:hidden;white-space:nowrap;padding:10px 0}
+.trk{display:inline-flex;gap:22px;animation:mq 16s linear infinite;font:700 15px "Space Grotesk"}.trk span:after{content:"✦";margin-left:22px;color:var(--a)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.draft{display:flex;align-items:center;gap:14px;padding:14px}.draft div{flex:1;display:flex;flex-direction:column;gap:2px}.draft span{color:var(--mute);font-size:13px}
+.ring{width:56px;height:56px;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:8}.rb{stroke:var(--ink);opacity:.15}.rf{stroke:var(--m);stroke-linecap:round;stroke-dasharray:163;stroke-dashoffset:40;animation:rg 1.6s .6s cubic-bezier(.3,1.2,.4,1) both}
+@keyframes rg{from{stroke-dashoffset:163}}
+.sec{padding:16px;display:flex;flex-direction:column;gap:10px}.row{display:flex;justify-content:space-between;align-items:center}h2{font-size:22px;font-weight:700}
+.t3{display:flex;align-items:center;gap:12px;min-height:48px;border:0;background:none;text-align:left;padding:0;font-size:16px}
+.bx{width:32px;height:32px;border:3px solid var(--ink);border-radius:10px;display:grid;place-items:center;flex:none;color:transparent;transition:transform .2s,background .2s}
+.t3[aria-pressed=true] .bx{background:var(--m);color:var(--on);transform:scale(1.2) rotate(8deg)}.t3[aria-pressed=true] b{text-decoration:line-through;opacity:.5}.t3 b{font-weight:500}
+.cf{position:fixed;width:8px;height:12px;border-radius:2px;z-index:99;pointer-events:none;animation:cf .9s cubic-bezier(.2,.8,.4,1) forwards}
+@keyframes cf{60%{transform:translate(var(--x),var(--y)) rotate(var(--r))}to{transform:translate(calc(var(--x)*1.2),calc(var(--y) + 260px)) rotate(var(--r));opacity:0}}
+.sc{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:6px 16px 14px;scrollbar-width:none}.sc::-webkit-scrollbar{display:none}
+.pc{flex:none;width:208px;scroll-snap-align:center;padding:16px;display:flex;flex-direction:column;gap:12px;transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
+.pc:nth-child(odd){transform:rotate(-2.5deg)}.pc:nth-child(even){transform:rotate(2deg)}.pc:active{transform:rotate(0) scale(.97)}
+.mk{width:52px;height:52px;border-radius:16px;border:3px solid var(--ink);display:grid;place-items:center;color:var(--on);font:700 20px "Space Grotesk"}
+.pb{height:12px;border:3px solid var(--ink);border-radius:9px;overflow:hidden}.pb i{display:block;height:100%;width:var(--p);animation:gr 1.4s .5s cubic-bezier(.3,1.2,.4,1) both}@keyframes gr{from{width:0}}
+.pc small{color:var(--mute);font-size:13px}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tilt{transition:transform .15s}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}@keyframes rt{to{--ang:360deg}}
+.foil{position:relative;overflow:hidden;padding:16px;border:3px solid transparent;border-radius:24px;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--ang),#E8C77A,#FF7A6B,#8B7CFF,#4FD9B0,#E8C77A) border-box;animation:rt 3s linear infinite;display:flex;flex-direction:column;gap:8px}
+.foil:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:sh 3.5s infinite}@keyframes sh{to{left:130%}}
+.lab{font-size:11px;letter-spacing:.08em;font-weight:700;color:#C99A2E}.foil p,.lock p{margin:0;color:var(--mute);font-size:13px}
+.lock{position:relative;overflow:hidden;padding:16px;display:flex;flex-direction:column;gap:8px}.lock>div{filter:blur(4px)}
+.lk{position:absolute;inset:0;background:rgba(20,18,26,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#E8C77A}.lk svg{animation:wb 2.4s ease-in-out infinite}@keyframes wb{50%{transform:rotate(14deg) scale(1.2)}}
+.lk .btn{background:#E8C77A;height:40px;font-size:13px}
+.fab{position:fixed;right:16px;bottom:calc(104px + env(safe-area-inset-bottom,0px));z-index:5;height:52px;padding:0 20px;display:flex;align-items:center;gap:8px;border:3px solid var(--ink);border-radius:26px;background:var(--c);color:var(--on);font:700 15px "Space Grotesk";box-shadow:4px 4px 0 var(--sh);animation:wob 4s infinite}
+@keyframes wob{0%,80%,100%{transform:none}84%{transform:rotate(-8deg) scale(1.08)}88%{transform:rotate(8deg) scale(1.08)}92%{transform:rotate(-5deg)}}
+nav{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:448px;margin:0 auto;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;height:72px;background:var(--card);border:3px solid var(--ink);border-radius:30px;box-shadow:5px 5px 0 var(--sh)}
+nav button{position:relative;z-index:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:var(--mute)}nav button[aria-current]{color:var(--on)}
+#pill{position:absolute;left:6px;top:6px;bottom:6px;width:calc((100% - 12px)/5);background:var(--v);border-radius:22px;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.sheet{position:fixed;inset:0;z-index:20;pointer-events:none}.bd{position:absolute;inset:0;background:rgba(10,8,16,.6);opacity:0;transition:opacity .25s}
+.pn{position:absolute;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;border-radius:28px 28px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(110%);transition:transform .45s cubic-bezier(.3,1.4,.5,1);display:flex;flex-direction:column;gap:14px}
+.sheet.open{pointer-events:auto}.sheet.open .bd{opacity:1}.sheet.open .pn{transform:none}
+.pn ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:n}
+.pn li{counter-increment:n;display:flex;gap:12px;align-items:center;font-size:16px;opacity:0;transform:translateX(-30px)}.pn li:before{content:counter(n);width:32px;height:32px;border:3px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--s);color:var(--on)}
+.sheet.open li{animation:li .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i)*120ms + 200ms)}@keyframes li{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pn li{opacity:1;transform:none}}
+:root[data-calm] *{animation:none!important;transition:none!important}:root[data-calm] .pn li{opacity:1;transform:none}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+<symbol id="g" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+<symbol id="f" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></symbol>
+<symbol id="l" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></symbol>
+<symbol id="c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="u" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+<symbol id="k" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+<symbol id="v" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="p" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+</defs></svg>
+<div class="bl" style="width:300px;height:300px;background:var(--v);left:-80px;top:-60px"></div><div class="bl" style="width:260px;height:260px;background:var(--c);right:-90px;top:38%;animation-delay:-4s"></div><div class="bl" style="width:240px;height:240px;background:var(--m);left:10%;bottom:-80px;animation-delay:-8s"></div>
+<main class="app">
+<header class="in" style="--i:0"><div class="logo">N</div><div class="chip"><i></i>FULL ACCESS <span id="tm">07:59:46</span></div><button class="ib" id="rm" aria-pressed="false" aria-label="Reduce motion"><svg class="i"><use href="#p"/></svg></button></header>
+<h1 class="in" style="--i:1">what are we <span id="w" class="wd">cooking</span> today?</h1>
+<button class="k bar in" style="--i:2"><svg class="i"><use href="#s"/></svg><span id="ph"></span><i class="caret"></i></button>
+<div class="tape in" style="--i:3" aria-hidden="true"><div class="trk"><span>400 apps</span><span>Smart Stacks</span><span>Auto-Draft</span><span>25 Originals</span><span>8h Full Access</span><span>400 apps</span><span>Smart Stacks</span><span>Auto-Draft</span><span>25 Originals</span><span>8h Full Access</span></div></div>
+<section class="k draft in" style="--i:4"><svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="rb" cx="32" cy="32" r="26"/><circle class="rf" cx="32" cy="32" r="26"/></svg><div><b class="d" style="font-size:18px">Draft saved</b><span>Brand film · 4 apps · 23h left</span></div><button class="btn">Restore</button></section>
+<section class="k sec in" style="--i:5"><div class="row"><h2>Daily Top 3</h2><b class="d" id="cnt">0/3</b></div>
+<button class="t3" aria-pressed="false"><span class="bx"><svg class="i"><use href="#v"/></svg></span><b>Export brand film v2</b></button>
+<button class="t3" aria-pressed="false"><span class="bx"><svg class="i"><use href="#v"/></svg></span><b>Send specs to GitHub</b></button>
+<button class="t3" aria-pressed="false"><span class="bx"><svg class="i"><use href="#v"/></svg></span><b>Reply to client notes</b></button></section>
+<div class="in" style="--i:6"><h2 style="margin-bottom:4px">Projects</h2><div class="sc">
+<div class="k pc"><div class="mk" style="background:var(--v)">BF</div><div><b class="d" style="font-size:20px">Brand film</b><br><small>edited 2h ago</small></div><div class="pb"><i style="--p:62%;background:var(--v)"></i></div><button class="btn">Continue</button></div>
+<div class="k pc"><div class="mk" style="background:var(--c)">AR</div><div><b class="d" style="font-size:20px">App redesign</b><br><small>edited yesterday</small></div><div class="pb"><i style="--p:35%;background:var(--c)"></i></div><button class="btn">Continue</button></div>
+<div class="k pc"><div class="mk" style="background:var(--m)">LS</div><div><b class="d" style="font-size:20px">Launch site</b><br><small>edited 3d ago</small></div><div class="pb"><i style="--p:88%;background:var(--m)"></i></div><button class="btn">Continue</button></div></div></div>
+<div class="in" style="--i:7"><h2 style="margin-bottom:12px">Originals</h2><div class="og">
+<div class="foil tilt"><span class="lab">NEXORA ORIGINAL</span><b class="d" style="font-size:20px">Handoff Bridge</b><p>Design becomes dev specs and code.</p><button class="btn" style="margin-top:6px">Open</button></div>
+<div class="k lock tilt"><div><b class="d" style="font-size:20px">Decision Log</b><p>Records why choices were made.</p></div><div class="lk"><svg class="i" style="width:30px;height:30px"><use href="#k"/></svg><b style="font-size:12px">Titan plan</b><button class="btn">Try once</button></div></div></div></div>
+</main>
+<button class="fab" id="fab"><svg class="i"><use href="#l"/></svg>I’m stuck</button>
+<nav aria-label="Main"><div id="pill"></div>
+<button aria-current="page"><svg class="i"><use href="#g"/></svg>Projects</button><button><svg class="i"><use href="#f"/></svg>Assets</button><button><svg class="i"><use href="#l"/></svg>Stuck</button><button><svg class="i"><use href="#c"/></svg>Timeline</button><button><svg class="i"><use href="#u"/></svg>Me</button></nav>
+<div class="sheet" id="sh" role="dialog" aria-label="Stuck Solver"><div class="bd" data-x></div><div class="pn k"><h2>Stuck? Try these 3</h2><ol><li style="--i:0">Export the Figma frames</li><li style="--i:1">Hand the specs to GitHub</li><li style="--i:2">Log the colour decision</li></ol><button class="btn" data-x>Got it</button></div></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const W=['cooking','building','editing','shipping','designing'];let wi=0;const w=$('#w');
+setInterval(()=>{w.classList.remove('sw');void w.offsetWidth;wi=(wi+1)%W.length;w.textContent=W[wi];w.classList.add('sw')},2600);
+const P=['make a stack for my YouTube edit','turn this Figma into code','why is my build failing?'];let pi=0,ci=0,del=false;const ph=$('#ph');
+(function t(){const s=P[pi];ph.textContent=s.slice(0,ci);if(!del&&ci==s.length){del=true;return setTimeout(t,1400)}if(del&&ci==0){del=false;pi=(pi+1)%P.length}ci+=del?-1:1;setTimeout(t,del?22:48)})();
+let left=8*3600-14;const f=n=>String(n).padStart(2,'0');setInterval(()=>{left--;$('#tm').textContent=f(left/3600|0)+':'+f(left%3600/60|0)+':'+f(left%60)},1000);
+function boom(el){const r=el.getBoundingClientRect(),C=['#8B7CFF','#FF7A6B','#4FD9B0','#FFC24D','#7CC0FF'];for(let i=0;i<16;i++){const s=document.createElement('i');s.className='cf';s.style.cssText='left:'+(r.left+r.width/2)+'px;top:'+(r.top+r.height/2)+'px;background:'+C[i%5]+';--x:'+((Math.random()-.5)*240)+'px;--y:'+(-70-Math.random()*150)+'px;--r:'+(Math.random()*720)+'deg';document.body.appendChild(s);setTimeout(()=>s.remove(),950)}}
+$$('.t3').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);if(on)boom(b.querySelector('.bx'));$('#cnt').textContent=$$('.t3[aria-pressed=true]').length+'/3'});
+const sh=$('#sh');$('#fab').onclick=()=>sh.classList.add('open');$$('[data-x]').forEach(b=>b.onclick=()=>sh.classList.remove('open'));
+$$('nav button').forEach((b,i)=>b.onclick=()=>{$('#pill').style.transform='translateX('+i*100+'%)';$$('nav button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','page')});
+$$('.tilt').forEach(e=>{e.onpointermove=v=>{const r=e.getBoundingClientRect(),x=(v.clientX-r.left)/r.width-.5,y=(v.clientY-r.top)/r.height-.5;e.style.transform='perspective(600px) rotateY('+x*16+'deg) rotateX('+-y*16+'deg)'};e.onpointerleave=()=>e.style.transform=''});
+const rm=$('#rm');rm.onclick=()=>{rm.setAttribute('aria-pressed',document.documentElement.toggleAttribute('data-calm'))};
+</script></body></html>

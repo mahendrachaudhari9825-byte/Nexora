@@ -1,0 +1,269 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Zero-Trust Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidTimestamp(value) {
+      return value is timestamp && value <= request.time;
+    }
+
+    function isValidAccent(key) {
+      return key is string && key in ['VIOLET', 'CORAL', 'MINT', 'AMBER', 'SKY'];
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidStringList(listVal, minLen, maxLen) {
+      return listVal is list &&
+             listVal.size() >= minLen &&
+             listVal.size() <= maxLen &&
+             (listVal.size() == 0 || listVal[0] is string);
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidProject(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 80 &&
+             data.initials is string && data.initials.size() >= 1 && data.initials.size() <= 3 &&
+             isValidAccent(data.accentKey) &&
+             data.progress is int && data.progress >= 0 && data.progress <= 100 &&
+             data.summary is string && data.summary.size() <= 300 &&
+             isValidStringList(data.stackApps, 0, 20) &&
+             data.notes is string && data.notes.size() <= 4000 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidDailyTask(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.completed is bool &&
+             data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 100 &&
+             isOptionalString(data, 'projectId', 128) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidDraft(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 80 &&
+             data.appsCount is int && data.appsCount >= 0 && data.appsCount <= 50 &&
+             data.progress is int && data.progress >= 0 && data.progress <= 100 &&
+             data.snapshotNote is string && data.snapshotNote.size() <= 500 &&
+             data.hoursLeft is int && data.hoursLeft >= 0 && data.hoursLeft <= 24 &&
+             isOptionalString(data, 'projectId', 128) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAsset(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.category is string && data.category in ['STACK', 'SPEC', 'CODE', 'LINK', 'IMAGE'] &&
+             data.content is string && data.content.size() <= 12000 &&
+             isOptionalString(data, 'projectId', 128) &&
+             isOptionalString(data, 'imageUri', 1000) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidDecision(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.decisionMade is string && data.decisionMade.size() >= 1 && data.decisionMade.size() <= 2000 &&
+             data.rationale is string && data.rationale.size() >= 1 && data.rationale.size() <= 4000 &&
+             data.alternatives is string && data.alternatives.size() <= 2000 &&
+             isOptionalString(data, 'projectId', 128) &&
+             isOptionalString(data, 'aiSummary', 2000) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidStuckSolve(data) {
+      return data.blocker is string && data.blocker.size() >= 1 && data.blocker.size() <= 500 &&
+             isValidStringList(data.steps, 1, 5) &&
+             data.source is string && data.source in ['STUCK_SOLVER', 'COMMAND_STACK'] &&
+             isOptionalString(data, 'projectId', 128) &&
+             isOptionalString(data, 'stackTitle', 120) &&
+             (!('tools' in data) || isValidStringList(data.tools, 0, 15)) &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidTimelineEvent(data) {
+      return data.eventType is string && data.eventType in ['TASK_DONE', 'PROJECT', 'DRAFT', 'HANDOFF', 'DECISION', 'SOLVE'] &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.detail is string && data.detail.size() <= 400 &&
+             isValidAccent(data.accentKey) &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidPlaygroundSession(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             isOptionalString(data, 'projectId', 128) &&
+             data.modelId is string && data.modelId.size() >= 1 && data.modelId.size() <= 64 &&
+             data.effortKey is string && data.effortKey in ['LOW', 'HIGH', 'MAX'] &&
+             data.systemInstruction is string && data.systemInstruction.size() <= 6000 &&
+             data.temperature is number && data.temperature >= 0 && data.temperature <= 2 &&
+             data.topP is number && data.topP >= 0.05 && data.topP <= 1 &&
+             data.maxOutputTokens is int && data.maxOutputTokens >= 256 && data.maxOutputTokens <= 16384 &&
+             isValidStringList(data.toolsEnabled, 0, 10) &&
+             data.messagesJson is string && data.messagesJson.size() <= 60000 &&
+             data.messageCount is int && data.messageCount >= 0 && data.messageCount <= 200 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // --- User-Scoped Collections ---
+    match /users/{userId} {
+      // Projects
+      match /projects/{projectId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(projectId);
+        allow create: if isOwner(userId) &&
+                         isValidId(projectId) &&
+                         incoming().keys().hasAll(['title', 'initials', 'accentKey', 'progress', 'summary', 'stackApps', 'notes', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['title', 'initials', 'accentKey', 'progress', 'summary', 'stackApps', 'notes', 'createdAt', 'updatedAt']) &&
+                         isValidProject(incoming());
+        allow update: if isOwner(userId) &&
+                         isValidId(projectId) &&
+                         isValidProject(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'initials', 'accentKey', 'progress', 'summary', 'stackApps', 'notes', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(projectId);
+      }
+
+      // Daily Top 3 Tasks
+      match /daily_tasks/{taskId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(taskId);
+        allow create: if isOwner(userId) &&
+                         isValidId(taskId) &&
+                         incoming().keys().hasAll(['title', 'completed', 'sortOrder', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['title', 'completed', 'sortOrder', 'projectId', 'createdAt', 'updatedAt']) &&
+                         isValidDailyTask(incoming());
+        allow update: if isOwner(userId) &&
+                         isValidId(taskId) &&
+                         isValidDailyTask(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'completed', 'sortOrder', 'projectId', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(taskId);
+      }
+
+      // Workspace Drafts
+      match /drafts/{draftId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(draftId);
+        allow create: if isOwner(userId) &&
+                         isValidId(draftId) &&
+                         incoming().keys().hasAll(['title', 'appsCount', 'progress', 'snapshotNote', 'hoursLeft', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['title', 'appsCount', 'progress', 'snapshotNote', 'hoursLeft', 'projectId', 'createdAt', 'updatedAt']) &&
+                         isValidDraft(incoming());
+        allow update: if isOwner(userId) &&
+                         isValidId(draftId) &&
+                         isValidDraft(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'appsCount', 'progress', 'snapshotNote', 'hoursLeft', 'projectId', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(draftId);
+      }
+
+      // Assets
+      match /assets/{assetId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(assetId);
+        allow create: if isOwner(userId) &&
+                         isValidId(assetId) &&
+                         incoming().keys().hasAll(['title', 'category', 'content', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['title', 'category', 'content', 'projectId', 'imageUri', 'createdAt', 'updatedAt']) &&
+                         isValidAsset(incoming());
+        allow update: if isOwner(userId) &&
+                         isValidId(assetId) &&
+                         isValidAsset(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'category', 'content', 'projectId', 'imageUri', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(assetId);
+      }
+
+      // Decision Log
+      match /decisions/{decisionId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(decisionId);
+        allow create: if isOwner(userId) &&
+                         isValidId(decisionId) &&
+                         incoming().keys().hasAll(['title', 'decisionMade', 'rationale', 'alternatives', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['title', 'decisionMade', 'rationale', 'alternatives', 'projectId', 'aiSummary', 'createdAt', 'updatedAt']) &&
+                         isValidDecision(incoming());
+        allow update: if isOwner(userId) &&
+                         isValidId(decisionId) &&
+                         isValidDecision(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'decisionMade', 'rationale', 'alternatives', 'projectId', 'aiSummary', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(decisionId);
+      }
+
+      // Stuck Solver History (immutable records, owner can delete)
+      match /stuck_solves/{solveId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(solveId);
+        allow create: if isOwner(userId) &&
+                         isValidId(solveId) &&
+                         incoming().keys().hasAll(['blocker', 'steps', 'source', 'createdAt']) &&
+                         incoming().keys().hasOnly(['blocker', 'steps', 'source', 'projectId', 'stackTitle', 'tools', 'createdAt']) &&
+                         isValidStuckSolve(incoming());
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(solveId);
+      }
+
+      // Timeline Events (immutable feed, owner can delete)
+      match /timeline/{eventId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(eventId);
+        allow create: if isOwner(userId) &&
+                         isValidId(eventId) &&
+                         incoming().keys().hasAll(['eventType', 'title', 'detail', 'accentKey', 'createdAt']) &&
+                         incoming().keys().hasOnly(['eventType', 'title', 'detail', 'accentKey', 'createdAt']) &&
+                         isValidTimelineEvent(incoming());
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(eventId);
+      }
+
+      // Studio Playground Sessions (AI Studio Replica)
+      match /playground_sessions/{sessionId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(sessionId);
+        allow create: if isOwner(userId) &&
+                         isValidId(sessionId) &&
+                         incoming().keys().hasAll(['title', 'modelId', 'effortKey', 'systemInstruction', 'temperature', 'topP', 'maxOutputTokens', 'toolsEnabled', 'messagesJson', 'messageCount', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['title', 'projectId', 'modelId', 'effortKey', 'systemInstruction', 'temperature', 'topP', 'maxOutputTokens', 'toolsEnabled', 'messagesJson', 'messageCount', 'createdAt', 'updatedAt']) &&
+                         isValidPlaygroundSession(incoming());
+        allow update: if isOwner(userId) &&
+                         isValidId(sessionId) &&
+                         isValidPlaygroundSession(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'projectId', 'modelId', 'effortKey', 'systemInstruction', 'temperature', 'topP', 'maxOutputTokens', 'toolsEnabled', 'messagesJson', 'messageCount', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(sessionId);
+      }
+    }
+  }
+}

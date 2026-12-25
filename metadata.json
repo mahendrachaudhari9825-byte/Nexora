@@ -1,0 +1,6 @@
+{
+  "name": "NEXORA",
+  "description": "A Neo-Brutalist creative workspace uniting projects, auto-drafts, Daily Top 3 tasks, assets, timeline, Decision Log, Handoff Bridge, and live Gemini Stuck Solver with an animated pull-cord lamp theme toggle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
